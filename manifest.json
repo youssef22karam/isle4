@@ -1,0 +1,14 @@
+{
+  "format": "openssl-aes-256-cbc-salt-pbkdf2-600000",
+  "source": "isle3-mobile1/work",
+  "archive": "project.tar.gz",
+  "archiveEntries": 287,
+  "parts": 70,
+  "partPattern": "partNNN.txt",
+  "encoding": "base64",
+  "originalBytes": 1487531,
+  "originalSha256": "89e989aa4b6dfd493996be0c0cec571ec344e18aa8835e06750e88d4cb8f7418",
+  "encryptedBytes": 1487552,
+  "encryptedSha256": "d3605300d9eff13d38e2fd310896127bcbcf02c66bb23cbf5387a576cd495ba5",
+  "decrypt": "cat part*.txt | base64 -d > project.tar.gz.enc && openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in project.tar.gz.enc -out project.tar.gz -pass pass:<PASSWORD> && tar -xzf project.tar.gz"
+}
